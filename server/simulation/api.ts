@@ -1,5 +1,5 @@
 import type { Express, Request, Response } from "express";
-import { clientState, compareSimulations, reportFor, SCENARIOS, type InvestigationStatus, type ScenarioId, type SimulationInput, readHistory } from "../../../shared/simulation";
+import { clientState, compareSimulations, reportFor, SCENARIOS, type InvestigationStatus, type ScenarioId, type SimulationInput } from "../../shared/simulation";
 import { filterSatellites, getSatellite } from "../../shared/satellites";
 import { controlSimulation, getState, rawState, replaySimulation, reviewSimulation, startSimulation } from "./store";
 import { compareHistoryRuns, getHistoryRun, listHistory } from "./history";
@@ -165,7 +165,7 @@ export function registerSimulationRoutes(app: Express) {
   });
   app.get("/api/simulation/state", (_req, res) => res.json(getState()));
   app.get("/api/simulation/history", async (req, res) => {
-    const history = readHistory();
+    const history = listHistory();
     res.json(history);
   });
   app.get("/api/simulation/history/:runId", async (req, res) => {
