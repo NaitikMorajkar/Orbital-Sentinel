@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Orbital Sentinel"},{"path":"/explorer","title":"Satellite Explorer"},{"path":"/explorer/:slug","title":"Satellite Mission Passport"}]}
