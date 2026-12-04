@@ -2,7 +2,7 @@ import type { Express, Request, Response } from "express";
 import { clientState, compareSimulations, reportFor, SCENARIOS, type InvestigationStatus, type ScenarioId, type SimulationInput } from "../../shared/simulation";
 import { filterSatellites, getSatellite } from "../../shared/satellites";
 import { controlSimulation, getState, rawState, replaySimulation, reviewSimulation, startSimulation } from "./store";
-import { compareHistoryRuns, getHistoryRun, listHistory } from "./history";
+import { compareHistoryRuns, getHistoryRun, listHistory, readHistory } from "./history";
 import { invokeLLM } from "../_core/llm";
 import { orbitalDataService } from "../orbital/service";
 import { registerOrbitalV2Routes } from "../orbital/v2Router";
