@@ -42,7 +42,7 @@ function ensureDataDir() {
   fs.mkdirSync(dataDir, { recursive: true });
 }
 
-function readHistory(): HistoryEntry[] {
+export function readHistory(): HistoryEntry[] {
   try {
     const raw = fs.readFileSync(historyFile, "utf8");
     const parsed = JSON.parse(raw);
